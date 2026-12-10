@@ -9,25 +9,25 @@
 <link rel="icon" href="icone-192.png">
 <link rel="apple-touch-icon" href="icone-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
-/* VOICE: ferramenta de campo do servidor, sóbria, institucional, rápida de usar com uma mão.
-   IDEA: a ficha de vistoria em prancheta — cada item do checklist é uma linha que se preenche com fotos.
-   PICTURE: o próprio checklist, com miniaturas das fotos numeradas como no relatório impresso.
-   COLOUR e TYPE: azul-marinho do TJCE em faixas de seção, papel branco, verde para concluído, vermelho discreto para inexistente; Public Sans.
+/* VOICE: ferramenta de campo amigável e alegre, ainda exata — no mesmo espírito do Simulador de Remuneração TJCE.
+   IDEA: a ficha de vistoria em papel colorido — cada item do checklist se preenche com fotos.
+   PICTURE: a página do relatório inclinada na faixa azul; abaixo, o próprio checklist com miniaturas numeradas.
+   COLOUR e TYPE: fundo creme ensolarado, azul #1e6bd6 na faixa, uma cor por seção (azul, violeta, laranja); Nunito 900/800/400.
    LAYOUT: uma coluna até 760px, barra inferior fixa com progresso e o botão de gerar o PDF. */
-:root{color-scheme:light dark;--bg:light-dark(#eef1f6,#0c1222);--card:light-dark(#fff,#151f36);--ink:light-dark(#14213a,#e7ecf6);--mut:light-dark(#5a6478,#9ba7bf);--line:light-dark(#d8dde8,#283554);--navy:#14264d;--pri:light-dark(#14264d,#4a72d9);--ok:light-dark(#11734f,#43c796);--okbg:light-dark(#e3f4ec,#123b2d);--no:light-dark(#a8261b,#ff8f84);--nobg:light-dark(#fbe9e7,#3f1a18);--pd:light-dark(#8a5a00,#f2c463);--pdbg:light-dark(#fff3d6,#3a2e10)}
+:root{color-scheme:light dark;--bg:light-dark(#fff8ec,#17141f);--card:light-dark(#ffffff,#221e2d);--ink:light-dark(#1f1b2d,#f4f0ff);--mut:light-dark(#625d74,#b8b2cc);--line:light-dark(#f0e3cf,#3a3450);--soft:light-dark(#fff3df,#1d1a28);--navy:#1e6bd6;--pri:#1e6bd6;--acc2:#7cc4ff;--ok:light-dark(#0f9d58,#4fd18b);--okbg:light-dark(#e2f5ea,#16352a);--no:light-dark(#d6336c,#ff7aa8);--nobg:light-dark(#fde8ef,#3b1a2a);--pd:light-dark(#b45f06,#ffc078);--pdbg:light-dark(#fff1d9,#3a2a14);--sh:0 20px 50px -30px rgba(40,20,80,.45)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
 button,input,select{font:inherit;color:inherit}
-h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}
+h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance;font-weight:900}
 .wrap{max-width:760px;margin:0 auto;padding:0 14px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:0 16px;border-radius:12px;border:2px solid var(--line);background:var(--soft);font-weight:800;font-size:15px;cursor:pointer}
 .btn svg{width:19px;height:19px;flex:none}
 .btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}
-.btn:focus-visible,input:focus-visible,select:focus-visible,.tb:focus-visible{outline:3px solid #4a90e2;outline-offset:2px}
-input,select{width:100%;min-height:44px;font-size:16px;padding:8px 11px;border:1px solid var(--line);border-radius:9px;background:light-dark(#fbfcfe,#0f182c)}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+input,select{width:100%;min-height:46px;font-size:16px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:var(--soft)}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -36,9 +36,9 @@ input,select{width:100%;min-height:44px;font-size:16px;padding:8px 11px;border:1
 
 <style>
 .top{--claude-color:#fff;--claude-background:#ffffff1f;position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;min-height:56px;padding:6px 10px;background:var(--navy);color:#fff}
-.top h1{font-size:17px;font-weight:800;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top h1{font-size:18px;font-weight:900;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top .ico{color:#fff;border-color:transparent;background:transparent}
-.ico{min-width:44px;min-height:44px;padding:0;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.ico{min-width:44px;min-height:44px;padding:0;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--line);background:var(--soft);cursor:pointer}
 .ico svg{width:22px;height:22px}
 .warn{background:var(--pdbg);color:var(--pd);font-size:14px;padding:10px 14px;text-align:center}
 </style>
@@ -49,47 +49,64 @@ input,select{width:100%;min-height:44px;font-size:16px;padding:8px 11px;border:1
 <div class="warn" id="aviso" hidden>Este navegador não permitiu guardar dados. As fotos ficam só enquanto a página estiver aberta: gere o PDF antes de fechar.</div>
 
 <style>
-.hero{background:var(--navy);color:#fff;padding:26px 0 30px}
-.hero h2{font-size:clamp(26px,6vw,38px);font-weight:800;max-width:16em}
-.hero p{margin:10px 0 18px;color:#c9d4ec;max-width:34em}
+.hero{background:var(--pri);color:#fff;padding:clamp(26px,4vw,52px) 0 clamp(30px,4vw,56px);position:relative;overflow:hidden}
+.hero .deco{position:absolute;right:max(-40px,calc(50% - 560px));top:-24px;width:min(460px,62vw);height:auto;pointer-events:none}
+.hero .wrap{position:relative}
+.hero h2{font-size:clamp(30px,4.4vw,48px);max-width:17ch}
+.hero p{margin:12px 0 20px;font-size:17px;opacity:.95;max-width:44ch}
+.tag{display:inline-block;background:rgba(255,255,255,.2);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;margin-bottom:14px}
 .hero .row{display:flex;flex-wrap:wrap;gap:10px}
-.hero .btn{border-color:#ffffff40;background:#ffffff14;color:#fff}
-.hero .btn.pri{background:#fff;color:var(--navy);border-color:#fff}
+.hero .btn{border-color:#ffffff55;background:#ffffff1f;color:#fff}
+.hero .btn.pri{background:#fff;color:var(--pri);border-color:#fff}
+.by{margin-top:18px;font-size:13px;opacity:.85}.by b{font-weight:800}
+@media(max-width:700px){.hero .deco{width:200px;right:-120px;top:-24px;opacity:.3}}@media(max-width:480px){.hero .deco{display:none}}
 .lista{display:grid;gap:12px;padding:18px 0 40px}
-.vc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:10px}
+.vc{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);padding:18px 20px;display:grid;gap:10px}
 .vc h3{font-size:18px}
 .vc .meta{color:var(--mut);font-size:14px}
 .vc .row{display:flex;flex-wrap:wrap;gap:8px}
-.meter{height:8px;border-radius:9px;background:var(--line);overflow:hidden}
-.meter i{display:block;height:100%;background:var(--ok)}
-.vazio{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:20px}
+.meter{height:10px;border-radius:9px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
+.meter i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ffd43b,var(--ok));transition:width .5s}
+.vazio{background:var(--card);border:2px dashed var(--line);border-radius:20px;padding:22px}
 .vazio ol{margin:8px 0 0;padding-left:20px;color:var(--mut)}
 .vazio li{margin:4px 0}
 </style>
 <main id="home">
   <section class="hero">
+    <svg class="deco" viewBox="0 0 460 340" aria-hidden="true">
+      <circle cx="330" cy="120" r="140" fill="var(--acc2)" opacity=".35"/><circle cx="420" cy="290" r="84" fill="#ffd43b" opacity=".55"/><circle cx="200" cy="40" r="42" fill="#ff8fab" opacity=".6"/>
+      <g transform="rotate(-8 320 180)"><rect x="215" y="62" width="200" height="250" rx="14" fill="#fff" opacity=".97"/>
+        <rect x="235" y="84" width="160" height="14" rx="4" fill="#14264d"/>
+        <rect x="235" y="108" width="100" height="8" rx="4" fill="#1e6bd6"/>
+        <rect x="245" y="126" width="140" height="96" rx="4" fill="#7cc4ff"/><rect x="245" y="186" width="140" height="36" fill="#b8b2cc"/><rect x="262" y="160" width="96" height="40" fill="#f4f0ff"/><rect x="274" y="172" width="12" height="18" fill="#625d74"/><rect x="296" y="172" width="12" height="18" fill="#625d74"/><rect x="318" y="172" width="12" height="18" fill="#625d74"/><circle cx="364" cy="146" r="10" fill="#ffd43b"/>
+        <rect x="262" y="232" width="106" height="8" rx="4" fill="#e5e1f0"/><rect x="282" y="248" width="66" height="7" rx="3.5" fill="#e5e1f0"/>
+        <rect x="235" y="270" width="70" height="9" rx="4.5" fill="#e5e1f0"/><rect x="330" y="262" width="66" height="26" rx="8" fill="#0f9d58"/></g>
+      <g transform="translate(150 230)"><circle r="38" fill="#ea6a10"/><path d="M-18-6h8l5-7h10l5 7h8v24h-36z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><circle cy="5" r="7" fill="none" stroke="#fff" stroke-width="4"/></g>
+    </svg>
     <div class="wrap">
-      <h2>Fotografe o fórum. O relatório sai pronto.</h2>
-      <p>Siga o checklist de áreas externas, ambientes internos e coberta, fotografe cada item e gere o relatório fotográfico em PDF no padrão do TJCE.</p>
+      <span class="tag">Manutenção Predial · TJCE</span>
+      <h2>Sistema de Geração de Relatórios Fotográficos</h2>
+      <p>Percorra o checklist do Fórum — áreas externas, ambientes internos e coberta —, fotografe cada item e gere o relatório em PDF no padrão do TJCE.</p>
       <div class="row">
         <button class="btn pri" id="nova"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Nova vistoria</button>
         <button class="btn" id="restaurar">Restaurar backup</button>
       </div>
+      <div class="by">Desenvolvido por <b>Carlos Narciso</b> · Técnico Judiciário · TJCE</div>
     </div>
   </section>
   <div class="wrap"><div class="lista" id="lista"></div></div>
 </main>
 
 <style>
-.dados{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:14px 0;overflow:hidden}
-.dados summary{cursor:pointer;padding:14px 16px;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.dados{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);margin:16px 0;overflow:hidden}
+.dados summary{cursor:pointer;padding:16px 18px;font-weight:900;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
 .dados summary::-webkit-details-marker{display:none}
 .dados summary span{font-weight:400;color:var(--mut);font-size:14px;text-align:right}
 .campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 16px 16px}
-.campos label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mut)}
+.campos label{display:grid;gap:5px;font-size:14px;font-weight:800;color:var(--ink)}
 .campos .full{grid-column:1/-1}
 .campos .chk{display:flex;align-items:center;gap:10px;font-weight:400;font-size:14px}
-.campos .chk input{width:22px;min-height:22px}
+.campos .chk input{width:22px;min-height:22px;accent-color:var(--pri)}
 .dica{grid-column:1/-1;font-size:14px;color:var(--mut);margin:0}
 @media(max-width:520px){.campos{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -115,31 +132,31 @@ input,select{width:100%;min-height:44px;font-size:16px;padding:8px 11px;border:1
 </main>
 
 <style>
-.bar{background:var(--navy);color:#fff;font-size:15px;font-weight:800;padding:11px 14px;border-radius:10px;margin:22px 0 10px;letter-spacing:.01em}
-.it,.grp{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:12px;padding:12px;margin:0 0 10px;display:grid;gap:10px}
+.bar{background:var(--k,var(--pri));color:#fff;font-size:16px;font-weight:900;padding:12px 16px;border-radius:14px;margin:26px 0 12px;letter-spacing:.01em}
+.it,.grp{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--line);border-radius:16px;box-shadow:var(--sh);padding:14px;margin:0 0 12px;display:grid;gap:10px}
 .it.ok{border-left-color:var(--ok)}.it.no,.it.na{border-left-color:var(--no)}.it.pd{border-left-color:var(--pd)}
-.grp{border-left-color:var(--navy)}
+.grp{border-left-color:var(--k,var(--pri))}
 .grp .it{margin:0;box-shadow:none}
 .it header,.gh{display:flex;align-items:center;gap:10px}
-.it h3,.gh h3{font-size:16px;font-weight:700;flex:1}
-.num{font-variant-numeric:tabular-nums;font-weight:800;color:var(--pri);font-size:14px;white-space:nowrap}
-.pill{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.it h3,.gh h3{font-size:17px;font-weight:800;flex:1;overflow-wrap:anywhere}
+.num{font-variant-numeric:tabular-nums;font-weight:900;color:var(--k,var(--pri));font-size:14px;white-space:nowrap}
+.pill{font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px;white-space:nowrap}
 .pill.ok{background:var(--okbg);color:var(--ok)}.pill.no,.pill.na{background:var(--nobg);color:var(--no)}.pill.pd{background:var(--pdbg);color:var(--pd)}
 .th{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:2px}
-.tb{position:relative;flex:none;width:84px;height:84px;padding:0;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--line);cursor:pointer;scroll-snap-align:start}
+.tb{position:relative;flex:none;width:84px;height:84px;padding:0;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:var(--line);cursor:pointer;scroll-snap-align:start}
 .tb img{width:100%;height:100%;object-fit:cover;display:block}
-.tb span{position:absolute;left:4px;bottom:4px;background:#14264dd9;color:#fff;font-size:12px;font-weight:700;padding:1px 6px;border-radius:6px}
+.tb span{position:absolute;left:4px;bottom:4px;background:#1e6bd6e6;color:#fff;font-size:12px;font-weight:900;padding:1px 6px;border-radius:6px}
 .acts{display:flex;flex-wrap:wrap;gap:8px}
 .acts .btn{flex:1 1 auto}
 .btn.tg[aria-pressed=true]{background:var(--nobg);border-color:var(--no);color:var(--no)}
-.just{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mut)}
-.lnk{background:none;border:0;color:var(--pri);font-weight:700;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:0 4px}
+.just{display:grid;gap:5px;font-size:14px;font-weight:800}
+.lnk{background:none;border:0;color:var(--k,var(--pri));font-weight:800;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:0 4px}
 .lnk svg{width:18px;height:18px}
 .hint{margin:0;color:var(--mut);font-size:14px}
 .rod{position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--card);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
 .rod .wrap{display:flex;gap:10px;align-items:center;padding:0}
 .rod .prog{flex:1;display:grid;gap:5px;font-size:13px;color:var(--mut)}
-.rod .prog b{color:var(--ink);font-size:15px}
+.rod .prog b{color:var(--ink);font-size:16px;font-weight:900}
 </style>
 <footer class="rod" id="rod" hidden>
   <div class="wrap">
@@ -151,19 +168,19 @@ input,select{width:100%;min-height:44px;font-size:16px;padding:8px 11px;border:1
 
 <style>
 .ov{position:fixed;inset:0;z-index:50;background:#0a1020a6;display:flex;align-items:flex-end;justify-content:center}
-.sheet{background:var(--card);width:100%;max-width:620px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));display:grid;gap:12px}
-@media(min-width:700px){.ov{align-items:center}.sheet{border-radius:18px}}
+.sheet{background:var(--card);width:100%;max-width:620px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));display:grid;gap:12px}
+@media(min-width:700px){.ov{align-items:center}.sheet{border-radius:22px}}
 .sheet h3{font-size:19px}
 .sheet p{margin:0;color:var(--mut)}
 .sheet .row{display:flex;flex-wrap:wrap;gap:8px}
 .sheet .row .btn{flex:1 1 auto}
-.sheet label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mut)}
+.sheet label{display:grid;gap:5px;font-size:14px;font-weight:800}
 .sheet .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .prev{width:100%;max-height:46vh;object-fit:contain;background:#000;border-radius:10px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips button{min-height:38px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:14px}
+.chips button{min-height:40px;padding:0 14px;border-radius:99px;border:2px solid var(--line);background:var(--soft);font-weight:700;cursor:pointer;font-size:14px}
 .btn.dng{color:var(--no);border-color:var(--no)}
-.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:60;background:#14213a;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;max-width:92vw;box-shadow:0 6px 20px #0005}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:60;background:#1f1b2d;font-weight:700;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;max-width:92vw;box-shadow:0 6px 20px #0005}
 </style>
 <div class="ov" id="ov" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast" role="status" hidden></div>
@@ -222,7 +239,7 @@ async function telaInicial(){
  V=null;$('#home').hidden=false;$('#vist').hidden=true;$('#rod').hidden=true;$('#voltar').hidden=true;$('#titulo').textContent='Relatório fotográfico';
  const vs=(await all('vist')).sort((a,b)=>b.atualizado-a.atualizado);
  const L=$('#lista');
- if(!vs.length){L.innerHTML=`<div class="vazio"><h3>Nenhuma vistoria ainda</h3><ol><li>Toque em <b>Nova vistoria</b> e preencha o fórum, a comarca e a data.</li><li>Em cada item do checklist, use <b>Câmera</b> ou <b>Galeria</b>. Marque <b>Não existe</b> quando o item não houver na unidade.</li><li>Em <b>Todos os ambientes internos</b>, adicione cada sala e fotografe dentro dela.</li><li>No fim, toque em <b>Gerar PDF</b> e salve o relatório.</li></ol></div>`;return}
+ if(!vs.length){L.innerHTML=`<div class="vazio"><h3>Nenhuma vistoria ainda</h3><ol><li>Toque em <b>Nova vistoria</b> e preencha o Fórum, a comarca e a data.</li><li>Em cada item do checklist, use <b>Câmera</b> ou <b>Galeria</b>. Marque <b>Não existe</b> quando o item não houver na unidade.</li><li>Em <b>Todos os ambientes internos</b>, adicione cada sala e fotografe dentro dela.</li><li>No fim, toque em <b>Gerar PDF</b> e salve o relatório.</li></ol></div>`;return}
  L.innerHTML=vs.map(v=>{const t=stats(v),feitos=t.foto+t.nex+t.na,pc=t.prev?Math.round(feitos*100/t.prev):0;
   return `<article class="vc"><div><h3>${esc(v.forum||'Vistoria sem nome')}</h3><div class="meta">${esc(br(v.data))} · ${t.nf} foto${t.nf===1?'':'s'} · ${feitos} de ${t.prev} itens</div></div><div class="meter"><i style="width:${pc}%"></i></div><div class="row"><button class="btn pri" data-h="abrir" data-id="${esc(v.id)}">Abrir</button><button class="btn" data-h="bkp" data-id="${esc(v.id)}">Backup</button><button class="btn dng" data-h="excluir" data-id="${esc(v.id)}">Excluir</button></div></article>`}).join('');
 }
@@ -246,13 +263,13 @@ function cartao(n,num,numF,mov){
 }
 function lista(){
  const numF=new Map();let k=0;for(const e of ordem())if(!e.bar&&!e.head)e.node.fotos.forEach(f=>numF.set(f.id,++k));
- $('#itens').innerHTML=V.secoes.map((s,si)=>`<h2 class="bar">${esc(s.n)} – ${esc(s.t)}</h2>`+s.items.map((it,ii)=>{const num=(si+1)+'.'+(ii+1);
+ $('#itens').innerHTML=V.secoes.map((s,si)=>`<section style="--k:${['#1e6bd6','#8b5cf6','#ea6a10'][si]||'#1e6bd6'}"><h2 class="bar">${esc(s.n)} – ${esc(s.t)}</h2>`+s.items.map((it,ii)=>{const num=(si+1)+'.'+(ii+1);
   if(!it.grupo)return cartao(it,num,numF,it.extra);
   const [c,t]=it.amb.length?['ok',it.amb.length+(it.amb.length>1?' ambientes':' ambiente')]:pill(it);
   return `<div class="grp" id="i-${it.id}"><div class="gh"><span class="num">${num}</span><h3>${esc(it.nome)}</h3><span class="pill ${it.amb.length?'':c}">${t}</span></div>`+
    (it.amb.length?it.amb.map((a,ai)=>cartao(a,num+'.'+(ai+1),numF,true)).join(''):`<p class="hint">Adicione cada sala (Recepção, Secretaria, Copa…) e fotografe dentro dela.</p><div class="acts">${blocoStatus(it)}</div>${campoJust(it)}`)+
    `<button class="btn" data-a="addamb" data-id="${it.id}">${IC.plus}Adicionar ambiente</button></div>`}).join('')+
-  `<button class="lnk" data-a="extra" data-s="${si}">${IC.plus}Incluir item extra em ${esc(s.t.toLowerCase())}</button>`).join('');
+  `<button class="lnk" data-a="extra" data-s="${si}">${IC.plus}Incluir item extra em ${esc(s.t.toLowerCase())}</button></section>`).join('');
  const t=stats(),feitos=t.foto+t.nex+t.na;
  $('#pTxt').textContent=`${feitos} de ${t.prev} itens`;$('#pBar').style.width=(t.prev?feitos*100/t.prev:0)+'%';
  $('#pSub').textContent=`${t.nf} foto${t.nf===1?'':'s'} · ${t.pend} pendente${t.pend===1?'':'s'}`;
@@ -409,7 +426,7 @@ async function salvaArquivo(nome,dados){
 }
 async function gerar(forcar){
  if(!V)return;
- if(!(V.forum||'').trim()){$('#dados').open=true;$('#d_forum').focus();return toast('Informe o nome do fórum.')}
+ if(!(V.forum||'').trim()){$('#dados').open=true;$('#d_forum').focus();return toast('Informe o nome do Fórum.')}
  const t=stats();
  if(!t.nf&&!forcar)return toast('Nenhuma foto na vistoria ainda.');
  if(t.pend&&!forcar){folha(`<h3>${t.pend} ${t.pend>1?'itens pendentes':'item pendente'}</h3><p>Sem foto e sem marcação de “Não existe”. No relatório aparecerão como “Situação: Pendente.”</p><p style="font-size:14px">${t.pends.slice(0,10).map(esc).join(' · ')}${t.pends.length>10?' …':''}</p><div class="row"><button class="btn" data-a="close">Voltar e completar</button><button class="btn pri" id="gMesmo">Gerar mesmo assim</button></div>`);$('#gMesmo').onclick=()=>{fecha();gerar(true)};return}

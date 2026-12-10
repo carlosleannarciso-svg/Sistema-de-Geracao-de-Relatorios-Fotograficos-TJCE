@@ -1,6 +1,6 @@
 // Guarda o app no aparelho para funcionar sem internet (fóruns com sinal fraco).
 // Ao publicar uma versão nova, mude o número abaixo para os celulares baixarem de novo.
-const CACHE = 'relfoto-v2';
+const CACHE = 'relfoto-v5';
 const ARQUIVOS = ['./', './index.html', './jspdf.umd.min.js', './manifest.webmanifest', './icone-192.png', './icone-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARQUIVOS)).then(() => self.skipWaiting()));
