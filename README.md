@@ -1,6 +1,8 @@
-# Relatório Fotográfico – Fiscalização Predial
+# Sistema de Geração de Relatórios Fotográficos – Manutenção Predial – TJCE
 
-Aplicativo web para vistoria de fóruns: checklist de áreas externas, ambientes internos e coberta, fotos pelo celular e geração do relatório fotográfico em PDF no padrão do levantamento fotográfico (GAM).
+Aplicativo web para vistoria dos Fóruns: checklist de áreas externas, ambientes internos e coberta, fotos pelo celular e geração do relatório fotográfico em PDF no padrão do TJCE.
+
+Desenvolvido por **Carlos Narciso** – Técnico Judiciário – TJCE.
 
 - Funciona no celular (Android/iPhone) e no computador, direto no navegador.
 - Depois de aberto uma vez, funciona sem internet (útil em fóruns com sinal fraco).
@@ -23,7 +25,7 @@ Aplicativo web para vistoria de fóruns: checklist de áreas externas, ambientes
 
 ## Atualizar o app
 
-Ao trocar o `index.html`, mude também a linha `const CACHE = 'relfoto-v1';` no `sw.js` (para `v2`, `v3`…). Assim os celulares baixam a versão nova na próxima abertura (às vezes é preciso fechar e abrir o app duas vezes).
+Basta enviar o `index.html` novo por cima do antigo (Add file → Upload files). Com internet, o app sempre abre a versão mais nova; sem internet, usa a última cópia guardada no aparelho.
 
 ## Arquivos
 
